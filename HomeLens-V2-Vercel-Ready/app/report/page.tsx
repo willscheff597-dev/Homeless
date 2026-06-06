@@ -1,0 +1,16 @@
+import Link from "next/link";
+
+function Logo(){return <div className="logo"><span className="logo-icon"><span className="house"></span></span><span>HomeLens</span></div>}
+function ScoreMetric({name, score}:{name:string; score:number}){return <div className="metric"><div className="metric-row"><span>{name}</span><span>{score}/100</span></div><div className="bar"><div className="fill" style={{width:`${score}%`}} /></div></div>}
+
+export default function Report(){
+  return <>
+    <nav className="nav"><Link href="/"><Logo/></Link><div className="nav-links"><Link href="/">Home</Link></div><Link className="btn secondary" href="/">Back to Home</Link></nav>
+    <main className="report-page">
+      <section className="report-hero"><div className="card"><p className="badge">Demo Property Report</p><h1 style={{fontSize:48}}>1136 Haverhill Dr</h1><p className="sub">Brentwood, TN · Concord Hunt</p><div className="photo-grid"><div className="photo">Kitchen photo analysis</div><div className="photo">Primary bath analysis</div><div className="photo">Living room analysis</div><div className="photo">Bedroom analysis</div><div className="photo">Built-ins analysis</div><div className="photo">Outdoor/luxury features</div></div></div><div className="card"><div className="score-circle" style={{margin:"0 auto 22px"}}><strong>83</strong><span>/100</span></div><h2 style={{textAlign:"center"}}>Updated Luxury Home</h2><p className="note" style={{textAlign:"center"}}>Strong construction quality with select trend-alignment opportunities.</p></div></section>
+      <section className="section" style={{paddingLeft:0,paddingRight:0}}><div className="grid3"><div className="feature"><h3>Kitchen</h3><ScoreMetric name="Score" score={86}/><p>Premium cabinetry and appliance package. Traditional granite and backsplash style keep it below ultra-modern luxury.</p></div><div className="feature"><h3>Bathrooms</h3><ScoreMetric name="Score" score={73}/><p>Large and high-quality, but tile patterns and fixture finishes appear older than current Brentwood luxury trends.</p></div><div className="feature"><h3>Living Areas</h3><ScoreMetric name="Score" score={82}/><p>Open, bright, and well maintained with strong millwork. Some traditional details affect trend alignment.</p></div></div></section>
+      <section className="card"><h2>AI Summary</h2><p className="note">This home exhibits high construction quality and strong maintenance but contains several luxury finishes associated with the 2004–2015 design period. The property competes well within Concord Hunt but trails newer Brentwood luxury homes in bathroom and kitchen trend alignment. Cosmetic modernization could increase buyer appeal without requiring a major renovation.</p></section>
+      <section className="section" style={{paddingLeft:0,paddingRight:0}}><div className="grid3"><div className="feature"><h3>Current Score</h3><h2>83</h2><p>Move-in ready with strong luxury quality.</p></div><div className="feature"><h3>Potential Score</h3><h2>91</h2><p>After bathroom, lighting, and selected finish updates.</p></div><div className="feature"><h3>Buyer Appeal</h3><h2>High</h2><p>Especially for buyers wanting Brentwood luxury without a full renovation.</p></div></div></section>
+    </main>
+  </>
+}
